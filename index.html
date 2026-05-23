@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardology Pro · Birth Card Finder</title>
+<meta name="description" content="Find your Birth Card. A self-contained Cardology reading — your card, your essence, your curriculum. No login, no AI, just the math.">
+<meta name="theme-color" content="#0F0E0D">
+
+<!-- OG / social -->
+<meta property="og:title" content="Cardology Pro · Birth Card Finder">
+<meta property="og:description" content="Find your Birth Card — your archetype in the deck of fifty-two.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://birthcard.cardologypro.com/">
+<link rel="canonical" href="https://birthcard.cardologypro.com/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --obsidian:#0F0E0D;
+  --gold:#B8924D;
+  --gold-soft:#C9A45B;
+  --bone:#F2EDE3;
+  --paper:#FAF7EF;
+  --graphite:#6B6760;
+  --fog:#C9C4BA;
+  --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --mono:"Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --hairline:rgba(15,14,13,.18);
+  --hairline-soft:rgba(15,14,13,.08);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  font-family:var(--serif);
+  background:var(--bone);
+  color:var(--obsidian);
+  font-size:18px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ---------- Frame ---------- */
+.frame{
+  flex:1;
+  max-width:1180px;
+  margin:0 auto;
+  width:100%;
+  padding:32px 40px;
+  display:flex;
+  flex-direction:column;
+}
+@media(max-width:680px){ .frame{ padding:24px 22px; } }
+
+/* ---------- Top rule ---------- */
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:14px;
+  border-bottom:.5px solid var(--gold);
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.18em;
+  color:var(--graphite);
+  text-transform:uppercase;
+}
+.top .gold{ color:var(--gold); }
+
+/* ---------- Wordmark ---------- */
+.wordmark{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:.32em;
+  font-family:var(--serif);
+  color:var(--obsidian);
+  line-height:1;
+  user-select:none;
+}
+.wordmark .wm-card{ font-size:1em; }
+.wordmark .wm-pro{
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:.38em;
+  color:var(--gold);
+  letter-spacing:.04em;
+  align-self:flex-start;
+  margin-top:.18em;
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:clamp(56px, 11vw, 110px) 0 clamp(40px, 7vw, 60px);
+  text-align:center;
+}
+.hero .wordmark{ font-size:clamp(58px, 9vw, 110px); }
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.32em;
+  color:var(--graphite);
+  text-transform:uppercase;
+  margin-top:28px;
+}
+.eyebrow .dot{ color:var(--gold); margin:0 .4em; }
+
+.ask{
+  font-family:var(--serif);
+  font-size:clamp(28px, 4vw, 40px);
+  line-height:1.15;
+  margin-top:42px;
+  color:var(--obsidian);
+  font-style:italic;
+}
+.ask-sub{
+  font-family:var(--serif);
+  font-size:15px;
+  line-height:1.55;
+  margin-top:14px;
+  color:var(--graphite);
+  max-width:42ch;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* ---------- Form ---------- */
+.form{
+  margin:30px auto 0;
+  max-width:520px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:stretch;
+}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1.2fr;
+  gap:10px;
+}
+.field{ position:relative; }
+.field label{
+  position:absolute;
+  top:-8px; left:14px;
+  background:var(--bone);
+  padding:0 6px;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.22em;
+  color:var(--graphite);
+  text-transform:uppercase;
+}
+.field label .opt{
+  color:var(--gold);
+  font-weight:400;
+  letter-spacing:.18em;
+}
+.field-email{ margin-top:2px; }
+/* Static GitHub Pages build: email capture hidden until a backend/form provider is connected. */
+.field-email, .email-status{ display:none !important; }
+.field select, .field input{
+  width:100%;
+  padding:14px 14px;
+  font-family:var(--serif);
+  font-size:18px;
+  color:var(--obsidian);
+  background:transparent;
+  border:.5px solid var(--hairline);
+  border-radius:0;
+  outline:none;
+  appearance:none;
+  -webkit-appearance:none;
+  transition:border-color .2s ease;
+}
+.field select:focus, .field input:focus{
+  border-color:var(--gold);
+}
+.field select{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%236B6760' stroke-width='1'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  background-size:10px 6px;
+  padding-right:32px;
+}
+.btn{
+  margin-top:8px;
+  background:var(--obsidian);
+  color:var(--bone);
+  border:none;
+  padding:18px 22px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:background .25s ease, transform .15s ease;
+}
+.btn:hover{ background:#1a1815; }
+.btn:active{ transform:translateY(1px); }
+.btn .mark{ color:var(--gold); margin-left:.5em; font-weight:700; }
+
+/* ---------- Reveal ---------- */
+.reveal{
+  display:none;
+  margin-top:64px;
+  padding-top:48px;
+  border-top:.5px solid var(--gold);
+  position:relative;
+}
+.reveal.show{ display:block; animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(18px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+.reveal::before{
+  content:"";
+  position:absolute; left:50%; top:-5px; transform:translateX(-50%) rotate(45deg);
+  width:9px; height:9px; background:var(--gold);
+}
+
+.reveal-grid{
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  gap:clamp(36px, 6vw, 80px);
+  align-items:center;
+  margin-top:30px;
+}
+@media(max-width:780px){
+  .reveal-grid{ grid-template-columns:1fr; gap:36px; }
+}
+
+/* ---------- Card visual ---------- */
+.card-wrap{ display:flex; justify-content:center; }
+.card{
+  width:min(280px, 70vw);
+  aspect-ratio: 2.5 / 3.5;
+  background:var(--obsidian);
+  color:var(--bone);
+  position:relative;
+  box-shadow: 0 18px 60px -25px rgba(15,14,13,.55), 0 2px 0 var(--gold);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border:.5px solid rgba(184,146,77,.5);
+  overflow:hidden;
+  animation:cardIn 1.1s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:.15s;
+}
+@keyframes cardIn{
+  from{ opacity:0; transform:translateY(20px) rotateX(8deg); }
+  to{ opacity:1; transform:translateY(0) rotateX(0); }
+}
+.card .corner{
+  font-family:var(--serif);
+  line-height:.95;
+  display:flex; flex-direction:column; align-items:center;
+  font-size:32px;
+  color:var(--bone);
+}
+.card .corner .rank{ font-size:1em; }
+.card .corner .suit{ font-size:.78em; margin-top:2px; }
+.card .corner.tr{ position:absolute; top:18px; right:18px; }
+.card .corner.bl{ position:absolute; bottom:18px; left:18px; transform:rotate(180deg); }
+.card .center{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+.card .center .glyph{
+  font-size:88px;
+  color:var(--gold);
+  font-family:var(--serif);
+  line-height:1;
+  filter: drop-shadow(0 2px 10px rgba(184,146,77,.25));
+}
+.card .center .label{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.32em;
+  color:var(--fog);
+  text-transform:uppercase;
+  margin-top:14px;
+}
+.card.red .corner, .card.red .glyph{ color:#C9A45B; }
+
+/* ---------- Reading text ---------- */
+.reading{ font-family:var(--serif); }
+.reading .pill{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding-bottom:8px;
+  border-bottom:.5px solid var(--gold);
+}
+.reading h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(36px, 4.6vw, 56px);
+  line-height:1.05;
+  margin-top:18px;
+  letter-spacing:-.01em;
+}
+.reading .essence{
+  margin-top:20px;
+  font-size:19px;
+  line-height:1.55;
+  color:var(--obsidian);
+}
+.reading .reflection{
+  margin-top:22px;
+  font-style:italic;
+  font-size:17px;
+  line-height:1.55;
+  color:var(--graphite);
+  padding-left:18px;
+  border-left:.5px solid var(--gold);
+}
+.suit-domain{
+  margin-top:26px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--graphite);
+}
+.suit-domain .gold{ color:var(--gold); }
+
+/* ---------- CTAs ---------- */
+.cta-block{
+  margin-top:70px;
+  padding:48px clamp(28px, 5vw, 56px);
+  background:var(--obsidian);
+  color:var(--bone);
+}
+.cta-block h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(28px, 3.4vw, 40px);
+  line-height:1.15;
+  max-width:34ch;
+}
+.cta-block .lede{
+  margin-top:18px;
+  max-width:60ch;
+  color:var(--fog);
+  font-size:17px;
+  line-height:1.55;
+}
+.cta-grid{
+  margin-top:38px;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px;
+}
+@media(max-width:780px){
+  .cta-grid{ grid-template-columns:1fr; }
+}
+.cta-card{
+  background:transparent;
+  border:.5px solid rgba(184,146,77,.55);
+  padding:24px 22px 28px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  text-decoration:none;
+  color:inherit;
+  transition:background .25s ease, border-color .25s ease;
+  cursor:pointer;
+}
+.cta-card:hover{ background:rgba(184,146,77,.08); border-color:var(--gold); }
+.cta-card .tier{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.3em;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+.cta-card .name{
+  font-family:var(--serif);
+  font-size:22px;
+  margin-top:6px;
+  color:var(--bone);
+}
+.cta-card .price{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:var(--fog);
+  text-transform:uppercase;
+  margin-top:auto;
+  padding-top:18px;
+}
+.cta-card .arrow{
+  color:var(--gold);
+  font-family:var(--mono);
+  font-size:14px;
+  margin-top:2px;
+}
+
+/* ---------- Inline email status (post-reveal) ---------- */
+.email-status{ margin-top:26px; min-height:24px; }
+.email-sent{
+  display:none;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding-top:14px;
+  border-top:.5px solid rgba(184,146,77,.45);
+}
+.email-sent.show{ display:block; }
+.email-sent #sentTo{
+  color:var(--graphite);
+  text-transform:none;
+  letter-spacing:.04em;
+  font-size:12px;
+  margin-left:.3em;
+}
+.email-offer{ padding-top:14px; border-top:.5px solid rgba(15,14,13,.08); }
+.email-offer.hidden{ display:none; }
+.email-link{
+  background:none;
+  border:none;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--graphite);
+  cursor:pointer;
+  padding:0;
+  transition:color .2s ease;
+}
+.email-link:hover{ color:var(--gold); }
+.email-inline{ display:none; gap:8px; align-items:stretch; }
+.email-inline.show{ display:flex; }
+.email-inline input{
+  flex:1;
+  padding:10px 12px;
+  border:.5px solid var(--hairline);
+  background:transparent;
+  font-family:var(--serif);
+  font-size:15px;
+  color:var(--obsidian);
+  outline:none;
+}
+.email-inline input:focus{ border-color:var(--gold); }
+.email-inline button{
+  background:var(--obsidian);
+  color:var(--bone);
+  border:none;
+  padding:0 18px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.email-inline button:hover{ background:#1a1815; }
+
+/* ---------- Footer ---------- */
+footer{
+  margin-top:80px;
+  padding-top:18px;
+  border-top:.5px solid var(--gold);
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  color:var(--graphite);
+  text-transform:uppercase;
+}
+
+/* ---------- Diamond rule (chapter mark) ---------- */
+.rule{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:36px 0;
+  color:var(--gold);
+}
+.rule::before, .rule::after{
+  content:"";
+  flex:0 0 auto;
+  width:90px;
+  height:.5px;
+  background:rgba(184,146,77,.55);
+}
+.rule .d{ width:7px; height:7px; background:var(--gold); transform:rotate(45deg); }
+
+/* small print */
+.fineprint{
+  margin-top:30px;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.18em;
+  color:var(--fog);
+  text-transform:uppercase;
+  text-align:center;
+}
+
+.error{ color:#a04020; font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin-top:6px; min-height:14px; }
+
+/* utility */
+.hidden{ display:none !important; }
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+  <div class="top">
+    <span class="gold">CARDOLOGY PRO</span>
+    <span>BIRTH CARD FINDER</span>
+  </div>
+
+  <section class="hero">
+    <div class="wordmark"><span class="wm-card">Cardology</span><span class="wm-pro">PRO</span></div>
+
+    <div class="eyebrow">FREE READING<span class="dot">·</span>EDITION I</div>
+
+    <p class="ask">Find the card you were born under.</p>
+    <p class="ask-sub">Enter your date of birth. We'll show your card instantly — no login, no AI, just the math.</p>
+
+    <form class="form" id="cardForm" autocomplete="off" novalidate>
+      <div class="row">
+        <div class="field">
+          <label>MONTH</label>
+          <select id="month" required>
+            <option value="">--</option>
+            <option value="1">January</option><option value="2">February</option>
+            <option value="3">March</option><option value="4">April</option>
+            <option value="5">May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option>
+            <option value="9">September</option><option value="10">October</option>
+            <option value="11">November</option><option value="12">December</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>DAY</label>
+          <select id="day" required>
+            <option value="">--</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>YEAR</label>
+          <input id="year" type="number" inputmode="numeric" min="1900" max="2030" placeholder="1991" required>
+        </div>
+      </div>
+      <div class="field field-email">
+        <label>EMAIL <span class="opt">— OPTIONAL</span></label>
+        <input id="emailHero" type="email" inputmode="email" placeholder="your@email.com">
+      </div>
+      <button class="btn" id="submitBtn" type="submit">REVEAL THE CARD <span class="mark">◆</span></button>
+      <div class="error" id="err"></div>
+    </form>
+  </section>
+
+  <section class="reveal" id="reveal">
+    <div class="reveal-grid">
+      <div class="card-wrap">
+        <div class="card" id="cardEl">
+          <div class="corner tl">
+            <span class="rank" id="rankTL"></span>
+            <span class="suit" id="suitTL"></span>
+          </div>
+          <div class="center">
+            <div class="glyph" id="glyph"></div>
+            <div class="label" id="cardLabel"></div>
+          </div>
+          <div class="corner bl">
+            <span class="rank" id="rankBR"></span>
+            <span class="suit" id="suitBR"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reading">
+        <span class="pill" id="pill">YOUR BIRTH CARD</span>
+        <h1 id="title"></h1>
+        <p class="essence" id="essence"></p>
+        <p class="reflection" id="reflection"></p>
+        <div class="suit-domain" id="suitDomain"></div>
+        <!-- Inline email status — shown after reveal -->
+        <div class="email-status" id="emailStatus">
+          <div class="email-sent" id="emailSent">◆ A copy is on its way to <span id="sentTo"></span></div>
+          <div class="email-offer" id="emailOffer">
+            <button class="email-link" id="emailLinkBtn" type="button">→ EMAIL ME MY READING</button>
+            <form class="email-inline" id="emailInline">
+              <input type="email" id="emailLate" placeholder="your@email.com" required>
+              <button type="submit">SEND</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule"><span class="d"></span></div>
+
+    <div class="cta-block">
+      <h2>This is the first card. Your full reading goes deeper.</h2>
+      <p class="lede">Every Birth Card has seven planetary periods, a long-range card, a yearly environment, and a hidden displacement that runs underneath. The free finder shows you who you are. The paid readings show you what's moving — and what to do about it.</p>
+      <div class="cta-grid">
+        <a class="cta-card" href="#" data-tier="2">
+          <span class="tier">TIER · 02</span>
+          <span class="name">Full 52-Card Reading App</span>
+          <span class="price">$47 · ONE-TIME</span>
+          <span class="arrow">→ DEEPEN THE READING</span>
+        </a>
+        <a class="cta-card" href="#" data-tier="3">
+          <span class="tier">TIER · 03</span>
+          <span class="name">One-Question AI Reading</span>
+          <span class="price">$97 · ASK YOUR CARD</span>
+          <span class="arrow">→ ASK A QUESTION</span>
+        </a>
+        <a class="cta-card" href="#" data-tier="4">
+          <span class="tier">TIER · 04</span>
+          <span class="name">Founder&rsquo;s Business Reading</span>
+          <span class="price">$197 · FOUNDER PRICE</span>
+          <span class="arrow">→ BOOK A READING</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="fineprint">DETERMINISTIC CARDOLOGY · NO AI HALLUCINATIONS · YOUR CARD IS YOUR CARD</p>
+
+  </section>
+
+  <footer>
+    <span>CARDOLOGY PRO</span>
+    <span>EDITION I · MMXXVI</span>
+  </footer>
+</div>
+
+<script>
+/* ---------- Card data (embedded) ---------- */
+const CARDS = {"A♣":{"title":"The Creative Pioneer","essence":"You're the intellectual initiator. Ideas come through you first. You're the one who thinks of the new thing, the new way, the new possibility. Your mind is restless, always generating.","reflection":"Your curriculum is learning that ideas only matter if you execute them. You're learning to pick one and see it through."},"2♣":{"title":"The Collaborative Builder","essence":"You're the intellectual partner. You think best with others. Ideas solidify when you talk them through. You're the debater, the collaborator, the one who makes partnerships work through communication.","reflection":"Your curriculum is learning that true collaboration requires two distinct thinkers, not one chameleon. You're learning to have your own perspective and keep it."},"3♣":{"title":"The Creative Communicator","essence":"You're the intellectual translator. Complex ideas become clear through your expression. You have the gift of making difficult concepts accessible. Your creativity makes thinking feel alive.","reflection":"Your curriculum is learning that real mastery requires depth, not just clarity. You're learning to develop one idea fully instead of communicating many partially."},"4♣":{"title":"The Systematic Builder","essence":"You're the intellectual architect. You organize thoughts into systems. You build frameworks, structures, and processes. Your mind naturally creates order from chaos.","reflection":"Your curriculum is learning that good structures flex. You're learning to hold your systems lightly, to revise when needed."},"5♣":{"title":"The Dynamic Innovator","essence":"You're the intellectual adventurer. Your mind craves novelty, variety, and freedom. You get bored easily and need constant stimulation. You're the one who disrupts stale thinking.","reflection":"Your curriculum is learning that mastery requires staying with one idea long enough to understand it deeply. You're learning commitment over freedom."},"6♣":{"title":"The Nurturing Creator","essence":"You're the intellectual teacher. You have knowledge and a natural urge to share it. You think best when you're helping someone else understand. Your mind is oriented toward wisdom.","reflection":"Your curriculum is learning that wisdom includes not knowing. You're learning to be a student again, to grow alongside the people you teach."},"7♣":{"title":"The Analytical Creator","essence":"You're the intellectual analyst. Your mind is sharp, questioning, skeptical. You see through illusions and can identify patterns others miss. You're the critical thinker.","reflection":"Your curriculum is learning that perfect thinking doesn't exist. You're learning to act despite uncertainty, to trust process over perfect analysis."},"8♣":{"title":"The Ambitious Builder","essence":"You're the intellectual strategist. Your mind calculates power, influence, and success. You're ambitious and know how to leverage ideas into position. You think like a chess player.","reflection":"Your curriculum is learning that intelligence includes wisdom about people, not just ideas. You're learning to use your mind for connection, not just conquest."},"9♣":{"title":"The Humanitarian Builder","essence":"You're the visionary idealist. Your thoughts are about humanity, progress, and possibility. You think in big pictures and universal principles. Your mind is oriented toward uplift.","reflection":"Your curriculum is learning that ideals only matter if they're implemented. You're learning to get your hands dirty, to do the unglamorous work."},"10♣":{"title":"The Master Builder","essence":"You're the intellectual master. You've thought deeply and built significantly. You have wisdom, authority, and accomplishment. Your mind is seasoned and capable.","reflection":"Your curriculum is learning that mastery is a process, not a destination. You're learning to stay humble and curious despite your accomplishments."},"J♣":{"title":"The Creative Messenger","essence":"You're the intellectual catalyst. You bring new thinking and inspiration. You're the one who shifts how people think about things. You have the gift of the \"aha moment.\"","reflection":"Your curriculum is learning that real change requires staying present. You're learning follow-through, not just catalysis."},"Q♣":{"title":"The Nurturing Leader","essence":"You're the intellectual queen. You have wisdom, understanding, and the natural ability to mentor. You create intellectual safety where people can grow. You're the wise guide.","reflection":"Your curriculum is learning that true mentorship means stepping back, letting others struggle and discover. You're learning to trust others' intellectual development."},"K♣":{"title":"The Master Leader","essence":"You're the intellectual king. You command through clarity and competence. You're the authority, the decision-maker, the one people look to for direction. Your thinking is decisive and clear.","reflection":"Your curriculum is learning that good leadership means considering other perspectives. You're learning that clarity and humility can coexist."},"A♦":{"title":"The Wealth Pioneer","essence":"You're the material initiator. You're wired to build, accumulate, and create resources. Money and material success are your native language. You're the one who starts from nothing and builds something.","reflection":"Your curriculum is learning that worth is not tied to wealth. You're learning that you're enough regardless of what you accumulate."},"2♦":{"title":"The Financial Partner","essence":"You're the resource negotiator. You understand value exchange and partnership in material terms. You're good at splitting bills, sharing assets, creating fair deals. Your mind works in reciprocity.","reflection":"Your curriculum is learning that true partnership requires equal contribution, not equal sacrifice. You're learning to ask for what you need materially."},"3♦":{"title":"The Success Communicator","essence":"You're the material storyteller. You're good at selling—ideas, products, yourself. You understand marketing and the psychology of desire. Your gift is making things feel valuable through how you present them.","reflection":"Your curriculum is learning that sustainable success requires delivering on your promises. You're learning integrity over persuasion."},"4♦":{"title":"The Financial Foundation Builder","essence":"You're the material architect. You build secure, stable financial foundations. You're good with systems, planning, and long-term security. Your mind thinks in terms of legacy and stability.","reflection":"Your curriculum is learning that some security is illusory and that money is meant to be used. You're learning to enjoy the abundance you've built."},"5♦":{"title":"The Dynamic Entrepreneur","essence":"You're the material adventurer. You crave variety in resources and experiences. You get bored with one income stream, one investment, one way of working. You need novelty and freedom in your material life.","reflection":"Your curriculum is learning that real wealth requires staying with something long enough to build it. You're learning commitment over opportunity-chasing."},"6♦":{"title":"The Generous Provider","essence":"You're the material caretaker. You naturally want to provide for others. Your resources flow toward helping and supporting. You're the one people come to when they need something.","reflection":"Your curriculum is learning that true generosity includes boundaries. You're learning to give from overflow, not sacrifice."},"7♦":{"title":"The Skeptical Investor","essence":"You're the material analyst. You question everything about money—where it comes from, where it goes, whether it's worth it. You're analytical about resources. You think deeply about material choices.","reflection":"Your curriculum is learning that no investment is risk-free. You're learning to act despite uncertainty, to trust intuition alongside analysis."},"8♦":{"title":"The Businessman","essence":"You're the material strategist. You approach resources as something to master and control. You're ambitious, competitive, and strategic. You know how to play the game and win.","reflection":"Your curriculum is learning that true wealth includes happiness. You're learning that money is a means, not an end."},"9♦":{"title":"The Universal Provider","essence":"You're the material idealist. You think about resources in terms of universal good and human need. You want to provide for humanity. Your vision is about abundance for all.","reflection":"Your curriculum is learning that you can't help anyone if you destroy yourself. You're learning to secure your own oxygen mask first."},"10♦":{"title":"The Wealthy Master","essence":"You're the material elder. You've built, accumulated, and integrated material success. You have security, abundance, and wisdom. Your presence radiates material confidence.","reflection":"Your curriculum is learning that wealth is a process, not a destination. You're learning to keep growing despite security."},"J♦":{"title":"The Successful Messenger","essence":"You're the material catalyst. You bring new ways of thinking about resources and success. You're the one who shifts how people relate to money. You inspire financial breakthroughs.","reflection":"Your curriculum is learning that real authority comes from embodying what you teach. You're learning to build wealth, not just talk about it."},"Q♦":{"title":"The Prosperous Nurturer","essence":"You're the material queen. You create material security and abundance for those around you. You're generous, nurturing, and capable. You make others feel materially safe.","reflection":"Your curriculum is learning that true nurturing includes letting people become independent. You're learning to support without controlling."},"K♦":{"title":"The Wealthy King","essence":"You're the material authority. You command resources and respect. You're the decision-maker about finances, investments, and wealth. Your presence radiates power and affluence.","reflection":"Your curriculum is learning that good financial leadership means consulting others. You're learning that authority and humility can coexist."},"A♠":{"title":"The Truth Pioneer","essence":"You're the seeker of truth. Your mind is oriented toward finding what's real beneath appearances. You question everything. You're the one willing to challenge comfortable lies for uncomfortable truths.","reflection":"Your curriculum is learning that truth is more complex than you understand. You're learning humility about what you know."},"2♠":{"title":"The Skeptical Partner","essence":"You're the intellectual doubter. You naturally question any belief or claim. Your thinking is balanced between perspectives. You see multiple sides of truth.","reflection":"Your curriculum is learning that some decisions require commitment despite uncertainty. You're learning to choose despite complexity."},"3♠":{"title":"The Sorrowful Truth","essence":"You're the realist. You see what's wrong, what's broken, what's unfair. Your mind is naturally oriented toward problems and suffering. You're the truth-teller about darkness.","reflection":"Your curriculum is learning that honesty includes what's working, not just what's broken. You're learning balanced truth."},"4♠":{"title":"The Rigid Truth","essence":"You're the mental architect of belief systems. You build frameworks for understanding truth. You're organized in your thinking, structured in your beliefs. Your mind thinks in terms of principles and rules.","reflection":"Your curriculum is learning that good principles flex. You're learning to hold your beliefs lightly."},"5♠":{"title":"The Restless Mind","essence":"You're the intellectual wanderer. Your mind is restless, always seeking new ideas, new truths, new ways of thinking. You get bored with settled beliefs.","reflection":"Your curriculum is learning that some truths require deep exploration. You're learning to sit with one idea long enough to integrate it."},"6♠":{"title":"The Responsible Mind","essence":"You're the mental guide. You feel responsibility for helping others think clearly. You're the teacher, the counselor, the one people ask for perspective. Your mind is oriented toward truth and guidance.","reflection":"Your curriculum is learning that real guidance means stepping back. You're learning to help without controlling."},"7♠":{"title":"The Questioning Mind","essence":"You're the intellectual skeptic. Your mind naturally questions everything—claims, beliefs, assumptions. You're the one who asks \"how do you know?\" Your thinking is critical and probing.","reflection":"Your curriculum is learning that questioning serves understanding, not destruction. You're learning to ask from curiosity, not contempt."},"8♠":{"title":"The Powerful Mind","essence":"You're the intellectual warrior. Your mind is sharp, commanding, powerful. You think strategically and forcefully. You win arguments and debates. Your thinking dominates.","reflection":"Your curriculum is learning that power includes listening. You're learning that strength sometimes means stepping back."},"9♠":{"title":"The Idealistic Mind","essence":"You're the visionary thinker. Your mind is oriented toward universal truths and highest principles. You think in terms of what could be and what should be. Your ideas are idealistic.","reflection":"Your curriculum is learning that ideals only matter if they're implemented. You're learning to ground vision in reality."},"10♠":{"title":"The Completed Mind","essence":"You're the mental master. You've thought deeply, questioned thoroughly, arrived at wisdom. Your mind is mature, integrated, complete. You have clarity and peace about your beliefs.","reflection":"Your curriculum is learning that wisdom is a process, not a destination. You're learning to keep questioning despite confidence."},"J♠":{"title":"The Messenger of Truth","essence":"You're the messenger who brings difficult truths. You have the gift of saying what needs to be said, even when it's hard. You're the one who speaks up when others stay silent.","reflection":"Your curriculum is learning that truth requires compassion. You're learning to speak and stay, to deliver hard messages with care."},"Q♠":{"title":"The Wise Guide","essence":"You're the mental queen. You have wisdom, understanding, and the ability to guide others toward truth. You create intellectual safety where people can explore ideas. You're the wise counselor.","reflection":"Your curriculum is learning that true guidance means stepping back. You're learning to trust others' minds."},"K♠":{"title":"The Master of Thought","essence":"You're the mental king. You command through clarity and intellectual authority. You're the decision-maker, the authority on truth. Your thinking is decisive and definitive.","reflection":"Your curriculum is learning that good intellectual leadership means considering other minds. You're learning that authority and humility can coexist."},"A♥":{"title":"The Emotional Pioneer","essence":"You initiate connection. You feel first, deepest. You're the one who reaches out, opens the door, says the thing nobody else will say. Love is something you start.","reflection":"Your curriculum is learning that initiating love isn't the same as sustaining it. You're learning to stay after the spark."},"2♥":{"title":"The Devoted Partner","essence":"You feel most yourself in pair. Connection is your native language. You're the one who shows up, who chooses someone fully, who knows love is built across days, not declared in moments.","reflection":"Your curriculum is learning that depending on a partner isn't the same as completing yourself. You're learning to be whole alone, and chosen anyway."},"3♥":{"title":"The Creative Heart","essence":"You feel in colors. Emotion moves through you and out into expression — words, art, presence. Your inner life is rich and complicated. You feel too much, and turn it into something.","reflection":"Your curriculum is learning that feeling everything isn't the same as being everything you feel. You're learning to make from your feelings without becoming them."},"4♥":{"title":"The Steady Heart","essence":"You build emotional foundations. People come home to you. You give relationships their structure — the rituals, the consistency, the safety. Your love is durable.","reflection":"Your curriculum is learning that safety isn't the same as life. You're learning to risk what you've built without losing what makes you safe."},"5♥":{"title":"The Restless Heart","essence":"You crave variety in connection. New people, new feelings, new emotional territory. You love deeply and leave easily. You keep the heart wide open by refusing to close it around any one thing.","reflection":"Your curriculum is learning that depth requires staying. You're learning that the next thing isn't always the truer thing."},"6♥":{"title":"The Peacemaker","essence":"You feel responsible for harmony. You smooth, soothe, mediate. You notice what's unspoken in a room and try to make it okay. You give people permission to feel.","reflection":"Your curriculum is learning that keeping the peace isn't the same as honoring the truth. You're learning that real harmony can hold a hard conversation."},"7♥":{"title":"The Spiritual Heart","essence":"You feel beyond what's visible. You sense what's underneath. You know love is a discipline as well as a feeling. You're drawn to the inner work of the heart.","reflection":"Your curriculum is learning to trust what you can feel, not just what you can analyze about feeling. You're learning that the heart's intelligence is its own."},"8♥":{"title":"The Magnetic Heart","essence":"You move emotions through space. People feel you before they understand you. Your presence shifts rooms. You have emotional gravity — and you have to learn how to wield it.","reflection":"Your curriculum is learning that emotional power is also emotional responsibility. You're learning to use your pull with care."},"9♥":{"title":"The Universal Heart","essence":"You feel for everyone. Your heart reaches past your own circle, past your own needs. You're moved by strangers' stories. Endings hurt because you're built to love completely.","reflection":"Your curriculum is learning to let things end without your love dying with them. You're learning that release is also a form of devotion."},"10♥":{"title":"The Beloved","essence":"You're loved publicly. Affection finds you. People are drawn to you, talk about you, want you close. You carry the weight and the gift of being seen as lovable.","reflection":"Your curriculum is learning the difference between being loved and being known. You're learning to let people see beneath the warmth."},"J♥":{"title":"The Romantic","essence":"You believe in love as art. You feel young in matters of the heart no matter how old you get. You chase the feeling, the gesture, the meaning. Your love stays vivid.","reflection":"Your curriculum is learning that mature love is also tender — but it survives ordinary days. You're learning that the small days are love too."},"Q♥":{"title":"The Loving Mother","essence":"You nurture as a way of being. You see what people need before they ask. You hold space for emotional truth. You're the one others come to when the world hurts.","reflection":"Your curriculum is learning that taking care of yourself is also a kind of love — and one you can teach. You're learning to be your own first home."},"K♥":{"title":"The Master of Love","essence":"You hold emotional authority. You've earned a love that is neither soft nor stern — it's grounded. People feel safe with you because you know yourself. You can love without needing to be loved back.","reflection":"Your curriculum is learning that mastery of love means staying open after you've been hurt. You're learning that the deepest love is post-wound."},"Joker":{"title":"The Joker","essence":"You're outside the deck. Born on the hinge of the year, you carry the freedom of belonging to no fixed archetype. You're the wild card — adaptable, unpredictable, owned by no single pattern.","reflection":"Your curriculum is learning that freedom isn't escape. You're learning to choose your patterns instead of avoiding all of them."}};
+
+const SUIT_NAMES = { "♥":"Hearts", "♣":"Clubs", "♦":"Diamonds", "♠":"Spades" };
+const SUIT_DOMAINS = {
+  "♥": "EMOTIONAL PATTERNS",
+  "♣": "BEHAVIORAL · INTELLECTUAL PATTERNS",
+  "♦": "VALUE · RESOURCE PATTERNS",
+  "♠": "LIFESTYLE · TRANSFORMATION PATTERNS"
+};
+const RED_SUITS = new Set(["♥","♦"]);
+
+/* ---------- Birth card calculation (exact formula) ---------- */
+function birthCardFromDate(m, d, y){
+  // Dec 31 = Joker
+  if (m === 12 && d === 31) return "Joker";
+  let sv = 55 - (2*m + d);
+  if (sv <= 0) sv += 52;
+  const map = {1:"A",2:"2",3:"3",4:"4",5:"5",6:"6",7:"7",8:"8",9:"9",10:"10",11:"J",12:"Q",13:"K"};
+  // suits cycle in groups of 13: ♥, ♣, ♦, ♠
+  const suits = ["♥","♣","♦","♠"];
+  const suitIdx = Math.floor((sv-1)/13);
+  const rankIdx = ((sv-1) % 13) + 1;
+  return map[rankIdx] + suits[suitIdx];
+}
+
+function daysInMonth(m, y){
+  if (!m) return 31;
+  return new Date(y || 2000, m, 0).getDate();
+}
+
+/* ---------- DOM helpers ---------- */
+const $ = s => document.querySelector(s);
+
+function populateDays(){
+  const m = parseInt($("#month").value);
+  const y = parseInt($("#year").value) || 2000;
+  const dn = daysInMonth(m, y);
+  const dSel = $("#day");
+  const prev = dSel.value;
+  dSel.innerHTML = '<option value="">--</option>' +
+    Array.from({length:dn}, (_,i) => `<option value="${i+1}">${i+1}</option>`).join("");
+  if (prev && prev <= dn) dSel.value = prev;
+}
+$("#month").addEventListener("change", populateDays);
+$("#year").addEventListener("input", populateDays);
+populateDays();
+
+function showError(msg){ $("#err").textContent = msg || ""; }
+
+/* ---------- Render the card ---------- */
+function renderCard(card, dateStr){
+  const data = CARDS[card] || { title:"", essence:"", reflection:"" };
+  let rank, suit;
+  if (card === "Joker") { rank = "★"; suit = ""; }
+  else { rank = card.slice(0,-1); suit = card.slice(-1); }
+
+  // Card visual
+  const cardEl = $("#cardEl");
+  cardEl.classList.toggle("red", RED_SUITS.has(suit));
+  $("#rankTL").textContent = rank;
+  $("#suitTL").textContent = suit;
+  $("#rankBR").textContent = rank;
+  $("#suitBR").textContent = suit;
+  $("#glyph").textContent = suit || "★";
+  $("#cardLabel").textContent = card === "Joker" ? "BORN ON THE HINGE" : SUIT_NAMES[suit].toUpperCase();
+
+  // Reading
+  $("#pill").textContent = `YOUR BIRTH CARD · ${card}`;
+  $("#title").textContent = data.title;
+  $("#essence").textContent = data.essence;
+  $("#reflection").textContent = data.reflection;
+
+  // Suit domain
+  if (card === "Joker") {
+    $("#suitDomain").innerHTML = '<span class="gold">DOMAIN</span> · OUTSIDE THE DECK';
+  } else {
+    $("#suitDomain").innerHTML = `<span class="gold">${SUIT_NAMES[suit].toUpperCase()}</span> · ${SUIT_DOMAINS[suit]}`;
+  }
+
+  // Show
+  const r = $("#reveal");
+  r.classList.add("show");
+  // Smooth-scroll to the reveal
+  setTimeout(() => r.scrollIntoView({ behavior:"smooth", block:"start" }), 80);
+}
+
+/* ---------- Submit ---------- */
+$("#cardForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  showError("");
+  const m = parseInt($("#month").value);
+  const d = parseInt($("#day").value);
+  const y = parseInt($("#year").value);
+  if (!m || !d || !y) { showError("◆ FILL IN ALL THREE FIELDS"); return; }
+  if (y < 1900 || y > 2030) { showError("◆ YEAR MUST BE 1900–2030"); return; }
+  const dn = daysInMonth(m, y);
+  if (d < 1 || d > dn) { showError("◆ THAT DAY DOESN'T EXIST IN THAT MONTH"); return; }
+  // Validate it's a real date
+  const test = new Date(y, m-1, d);
+  if (test.getMonth() !== m-1) { showError("◆ NOT A REAL DATE"); return; }
+
+  const card = birthCardFromDate(m, d, y);
+  const dateStr = `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+
+  // Optional email — validate only if provided
+  const emailRaw = $("#emailHero").value.trim();
+  let email = null;
+  if (emailRaw) {
+    if (!/.+@.+\..+/.test(emailRaw)) {
+      showError("◆ EMAIL DOESN'T LOOK RIGHT — OR LEAVE IT BLANK");
+      return;
+    }
+    email = emailRaw;
+  }
+
+  renderCard(card, dateStr);
+
+  if (email) {
+    sendReading(email, card, dateStr);
+    $("#sentTo").textContent = email;
+    $("#emailSent").classList.add("show");
+    $("#emailOffer").classList.add("hidden");
+  } else {
+    $("#emailSent").classList.remove("show");
+    $("#emailOffer").classList.remove("hidden");
+  }
+});
+
+/* ---------- Send reading (stub) ---------- */
+function sendReading(email, card, dateStr){
+  // Static GitHub Pages build: email capture is hidden. In production POST to /api/subscribe with { email, card, dateStr }
+  // and have the backend trigger Resend / ConvertKit / Postmark.
+  // Example:
+  //   fetch("/api/subscribe", {
+  //     method: "POST",
+  //     headers: { "Content-Type": "application/json" },
+  //     body: JSON.stringify({ email, card, dateStr, source: "birth-card-finder" })
+  //   });
+  console.log("[stub] would send reading:", { email, card, dateStr });
+}
+
+/* ---------- Inline late-capture (post-reveal fallback) ---------- */
+$("#emailLinkBtn").addEventListener("click", () => {
+  $("#emailLinkBtn").style.display = "none";
+  $("#emailInline").classList.add("show");
+  $("#emailLate").focus();
+});
+$("#emailInline").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = $("#emailLate").value.trim();
+  if (!email || !/.+@.+\..+/.test(email)) return;
+  const m = parseInt($("#month").value);
+  const d = parseInt($("#day").value);
+  const y = parseInt($("#year").value);
+  const card = birthCardFromDate(m, d, y);
+  const dateStr = `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  sendReading(email, card, dateStr);
+  $("#sentTo").textContent = email;
+  $("#emailOffer").classList.add("hidden");
+  $("#emailSent").classList.add("show");
+});
+
+/* ---------- CTA tracking stub ---------- */
+document.querySelectorAll("[data-tier]").forEach(el => {
+  el.addEventListener("click", (e) => {
+    e.preventDefault();
+    const tier = el.dataset.tier;
+    // Replace with real product URLs / Stripe Payment Links
+    // window.location.href = TIER_URLS[tier];
+    alert(`Tier ${tier} — wire this to your Stripe Payment Link or product page.`);
+  });
+});
+</script>
+</body>
+</html>
